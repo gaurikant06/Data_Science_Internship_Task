@@ -1,6 +1,5 @@
-
 # Titanic Survival Prediction App
-
+import os
 import streamlit as st
 import pandas as pd
 import joblib
@@ -11,8 +10,10 @@ FEATURES = ["pclass", "sex", "age", "fare"]
 
 # Load the machine learning model
 @st.cache_resource
+@st.cache_resource
 def load_model():
-    model = joblib.load("model.joblib")
+    model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.joblib")
+    model = joblib.load(model_path)
     return model
 
 
